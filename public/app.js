@@ -259,8 +259,8 @@ const slow = (() => {
   return !gl || /swiftshader|software|basic render|llvmpipe/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '');
 })();
 async function loadHands() {
-  const files = await FilesetResolver.forVisionTasks('/vendor/wasm');
-  const make = delegate => HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: '/vendor/hand_landmarker.task', delegate }, runningMode: 'VIDEO', numHands: 2,
+  const files = await FilesetResolver.forVisionTasks(new URL('vendor/wasm', import.meta.url).href);
+  const make = delegate => HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: new URL('vendor/hand_landmarker.task', import.meta.url).href, delegate }, runningMode: 'VIDEO', numHands: 2,
     minHandDetectionConfidence: 0.4, minHandPresenceConfidence: 0.4, minTrackingConfidence: 0.4 });
   return make('GPU').catch(() => make('CPU'));
 }
@@ -277,7 +277,7 @@ async function startCamera() {
   } catch (e) {
     cameraFailed({ NotAllowedError: 'Camera access is blocked. Allow it from the icon in the address bar.', NotFoundError: 'No camera found.', NotReadableError: 'Another app may be using the camera.' }[e.name] ?? `Camera error: ${e.message}`); return;
   }
-  say('Loading hand tracking…');
+  say('Loading hand tracking. The first time can take a moment…');
   try { hands ??= await loadHands(); } catch (e) { console.error(e); cameraFailed('Hand tracking failed to load.'); return; }
   if (id !== run) return;
   watching = true;

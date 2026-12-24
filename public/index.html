@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Blocks the page from contacting any other server, so video can't leave the computer. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Airsynth</title>
+<meta name="description" content="Play music by moving your hands in front of your webcam.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>

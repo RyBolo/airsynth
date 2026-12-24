@@ -6,9 +6,11 @@ Play music in the browser by moving your hands in front of a webcam. Pinch to pl
 
 *The real app, played by simulated hands.*
 
-## Run
+**[Play it in your browser](https://rybolo.github.io/airsynth/)** with a webcam and Chrome or Edge, graphics acceleration on. No download needed.
 
-You need [Node](https://nodejs.org) 20 or newer, a webcam, and Chrome or Edge with graphics acceleration on. There is nothing to install.
+## Run it yourself
+
+You need [Node](https://nodejs.org) 20 or newer. There is nothing else to install.
 
 On Windows, double-click `start.cmd`. Anywhere else, run `npm start` and open http://localhost:5177.
 
