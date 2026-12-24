@@ -1,0 +1,43 @@
+:root { --accent: #e6a23c; --ink: #0b0d0e; --text: #e1e6e3; --quiet: #9ba6a4; --cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; overflow: hidden; background: var(--ink); color: var(--text); font: 17px/1.5 Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; }
+#video, #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+#video { object-fit: cover; transform: scaleX(-1); filter: grayscale(1) brightness(.36) contrast(1.15) sepia(.18); opacity: 0; transition: opacity .8s; }
+#video.on { opacity: 1; }
+#stage { touch-action: none; }
+#top { position: fixed; top: 14px; left: 20px; right: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; pointer-events: none; }
+#top > div { display: flex; pointer-events: auto; } #loop { gap: 6px; } #rhythm { gap: 18px; }
+#loop button:disabled { opacity: .45; cursor: default; background: #232a2c; }
+#record { display: flex; align-items: center; gap: 9px; min-width: 142px; }
+#record i { width: 11px; height: 11px; background: #e2603a; transform: rotate(45deg); }
+#record.on { background: #e2603a; color: #0b0d0e; font-weight: 600; } #record.on i { background: #0b0d0e; transform: none; }
+#message { flex: 1 1 0; min-width: 180px; margin: 0; text-align: right; line-height: 1.25; color: var(--quiet); text-shadow: 0 1px 4px #000; }
+@media (max-width: 1180px) { #rhythm { order: 3; flex-basis: 100%; } }
+#message.error { color: #ffb3a5; }
+#intro { position: fixed; inset: 0; margin: auto; width: min(520px, calc(100% - 40px)); height: fit-content; max-height: 100%; overflow: auto; padding: 8px 4px; }
+h1 { margin: 0; font-size: clamp(52px, 12vw, 92px); line-height: 1; font-weight: 600; font-stretch: 75%; text-transform: uppercase; letter-spacing: -.01em; }
+.lead { margin: 14px 0 28px; font-size: 20px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 0 0 32px; }
+dt { font-weight: 600; color: var(--accent); } dd { margin: 0; }
+.small { margin: 18px 0 0; font-size: 14px; color: var(--quiet); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+button, select { font: inherit; color: inherit; background: #232a2c; border: 0; border-radius: 0; clip-path: var(--cut); padding: 8px 14px; min-height: 42px; cursor: pointer; }
+button:hover, select:hover { background: #343e41; }
+select option { background: #232a2c; }
+button.main, #sounds button[aria-pressed=true] { background: var(--accent); color: #0b0d0e; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+button.main:focus-visible, #sounds button[aria-pressed=true]:focus-visible { outline-color: #0b0d0e; }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 24px; padding: 14px 20px; background: #0b0d0ee0; border-top: 1px solid #ffffff24; }
+#bar label, #rhythm label { display: flex; align-items: center; gap: 10px; color: var(--quiet); } #bar select, #rhythm select { color: var(--text); }
+#sounds { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#rhythm input { width: 84px; } #bpm { min-width: 28px; color: var(--text); font-variant-numeric: tabular-nums; }
+#rhythm :disabled { opacity: .45; cursor: default; }
+input[type=range] { width: 130px; accent-color: var(--accent); }
+#moves { inset: auto 20px 84px auto; margin: 0; padding: 18px 22px; width: min(400px, calc(100% - 40px)); max-height: calc(100dvh - 180px); overflow: auto; background: #151a1cf5; color: var(--text); border: 0; border-top: 2px solid var(--accent); }
+#moves h2 { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--accent); } #moves h2 + ul { margin-bottom: 18px; }
+#moves ul { list-style: none; margin: 0; padding: 0; } #moves li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; padding: 5px 0; }
+#moves svg { width: 34px; height: 32px; fill: var(--text); } #moves kbd { font: inherit; font-size: 14px; color: var(--quiet); }
+#bar { gap: 10px 20px; }
+@media (max-width: 1560px) { #sounds { flex-basis: 100%; } #bar { padding: 10px 20px; } }
+@media (max-width: 860px) { #top { gap: 4px 14px; } #message { min-width: 130px; font-size: 14px; } #rhythm { gap: 12px; } #rhythm label { gap: 7px; } #rhythm input { width: 62px; } #rhythm select { padding: 8px; } }

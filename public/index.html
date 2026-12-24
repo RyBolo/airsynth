@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airsynth</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<video id="video" muted playsinline></video>
+<canvas id="stage" aria-label="Play area. Higher is a higher note."></canvas>
+<header id="top" hidden>
+<div id="loop" role="group" aria-label="Looper">
+  <button id="record" title="Press R, or hold a left fist"><i></i><span>Record loop</span></button>
+  <button id="pause">Pause</button>
+  <button id="undo" title="Press U">Undo</button>
+  <button id="clear">Clear</button>
+  <button id="save" title="Save the loop as a sound file">Save WAV</button>
+</div>
+<div id="rhythm" role="group" aria-label="Beat">
+  <label>Beat <select id="beat"></select></label>
+  <label>Tempo <input id="tempo" type="range" min="60" max="180" step="1" value="100"><output id="bpm" for="tempo">100</output></label>
+  <label>Drums <input id="drums" type="range" min="0" max="1" step="0.01" value="0.7"></label>
+  <label>Snap <select id="snap" title="Tidies the timing of recorded loops"><option value="0">Off</option><option value="1">1/4</option><option value="2" selected>1/8</option><option value="4">1/16</option></select></label>
+</div>
+<p id="message" role="status"></p>
+</header>
+
+<section id="intro">
+  <h1>Airsynth</h1>
+  <p class="lead">Play music by moving your hands in front of your webcam.</p>
+  <dl>
+    <dt>Right hand</dt><dd>Pinch to play. Move up and down for the note, left and right for the tone.</dd>
+    <dt>Left hand</dt><dd>Raise it for more volume. Pinch to change the sound. Hold a fist to record a loop, and again to finish it.</dd>
+    <dt>More</dt><dd>Open <b>Moves</b> while playing to see every hand sign.</dd>
+  </dl>
+  <div class="buttons"><button id="camera" class="main">Start camera</button><button id="mouse">Play with mouse</button></div>
+  <p class="small">Your video stays on this computer and is never saved.</p>
+</section>
+
+<footer id="bar" hidden>
+  <div id="sounds" role="group" aria-label="Sound"></div>
+  <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+  <label>Key <select id="key"></select></label>
+  <label>Scale <select id="scale"></select></label>
+  <label>Octave <select id="octave"><option value="-1">Low</option><option value="0" selected>Mid</option><option value="1">High</option></select></label>
+  <button id="help" popovertarget="moves">Moves</button>
+</footer>
+<div id="moves" popover aria-label="Hand moves"></div>
+</body>
+</html>
