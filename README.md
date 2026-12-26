@@ -22,7 +22,7 @@ On Windows, double-click `start.cmd`. Anywhere else, run `npm start` and open ht
 - **Right hand signs, held briefly:** two fingers = octave up, three = octave down.
 - **Mouse:** hold the button to play, scroll for volume. Keys 1 to 8 pick a sound.
 
-The **Moves** button lists every move and its key.
+A small strip along the bottom shows each hand sign and what it does. The **Moves** button lists every move and its key. In small windows the strip is hidden, so use **Moves** there.
 
 ## Loop
 
