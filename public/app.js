@@ -316,6 +316,9 @@ $('key').onchange = $('scale').onchange = $('octave').onchange = () => { live.of
 const icon = (up, pinch) => `<svg viewBox="0 0 34 32" aria-hidden="true">${[...up].map((f, i) => { const h = f === '1' ? 17 : 5; return `<rect x="${9 + i * 6}" y="${19 - h}" width="4" height="${h}"/>`; }).join('')}<rect x="9" y="20" width="22" height="11"/><path d="${pinch ? 'M8 24 2 13 6 11 9 17z' : up === '0000' ? 'M8 22h-3v6h3z' : 'M8 28 1 19 4 16 8 21z'}"/></svg>`;
 const list = rows => `<ul>${rows.map(([up, text, key = '', pinch]) => `<li>${icon(up, pinch)}<span>${text}</span><kbd>${key}</kbd></li>`).join('')}</ul>`;
 $('moves').innerHTML = `<h2>Left hand</h2>${list([['1111', 'Raise or lower: volume'], ['0111', 'Pinch: next sound. Slide to scroll', '1 to 8', true], ['0000', 'Hold a fist: record or finish', 'R'], ['1100', 'Hold two fingers: undo', 'U'], ['1110', 'Hold three fingers: pause or resume', 'P'], ['1001', 'Hold rock horns: next beat', 'B']])}<h2>Right hand</h2>${list([['0111', 'Pinch: play', '', true], ['1111', 'Raise or lower: change note'], ['1111', 'Move left or right: dark to bright'], ['1100', 'Hold two fingers: octave up', '↑'], ['1110', 'Hold three fingers: octave down', '↓']])}`;
+// The strip under the controls: just the hand signs, always in view.
+const strip = (hand, rows) => `<div role="group" aria-label="${hand} hand signs"><b>${hand}</b>${rows.map(([up, text, pinch]) => `<span>${icon(up, pinch)}${text}</span>`).join('')}</div>`;
+$('signs').innerHTML = strip('Left', [['0111', 'Next sound', true], ['0000', 'Record'], ['1100', 'Undo'], ['1110', 'Pause'], ['1001', 'Next beat']]) + strip('Right', [['0111', 'Play', true], ['1100', 'Octave up'], ['1110', 'Octave down']]);
 $('volume').oninput = () => setVolume(Number($('volume').value));
 Object.keys(STYLES).forEach(s => $('beat').add(new Option(s)));
 $('beat').onchange = () => beat.start($('beat').value, looper.length ? looper : null);

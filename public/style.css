@@ -34,10 +34,14 @@ button.main:focus-visible, #sounds button[aria-pressed=true]:focus-visible { out
 #rhythm input { width: 84px; } #bpm { min-width: 28px; color: var(--text); font-variant-numeric: tabular-nums; }
 #rhythm :disabled { opacity: .45; cursor: default; }
 input[type=range] { width: 130px; accent-color: var(--accent); }
-#moves { inset: auto 20px 84px auto; margin: 0; padding: 18px 22px; width: min(400px, calc(100% - 40px)); max-height: calc(100dvh - 180px); overflow: auto; background: #151a1cf5; color: var(--text); border: 0; border-top: 2px solid var(--accent); }
+#moves { inset: auto 20px 116px auto; margin: 0; padding: 18px 22px; width: min(400px, calc(100% - 40px)); max-height: calc(100dvh - 212px); overflow: auto; background: #151a1cf5; color: var(--text); border: 0; border-top: 2px solid var(--accent); }
 #moves h2 { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--accent); } #moves h2 + ul { margin-bottom: 18px; }
 #moves ul { list-style: none; margin: 0; padding: 0; } #moves li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; padding: 5px 0; }
 #moves svg { width: 34px; height: 32px; fill: var(--text); } #moves kbd { font: inherit; font-size: 14px; color: var(--quiet); }
 #bar { gap: 10px 20px; }
+#signs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; font-size: 13px; line-height: 1.2; color: var(--quiet); }
+#signs div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; } #signs b { align-self: center; font-weight: 600; color: var(--accent); }
+#signs span { display: flex; align-items: center; gap: 6px; white-space: nowrap; } #signs svg { width: 20px; height: 19px; fill: var(--text); }
+@media (max-width: 860px), (max-height: 600px) { #signs { display: none; } } /* no room: the Moves list has them all */
 @media (max-width: 1560px) { #sounds { flex-basis: 100%; } #bar { padding: 10px 20px; } }
 @media (max-width: 860px) { #top { gap: 4px 14px; } #message { min-width: 130px; font-size: 14px; } #rhythm { gap: 12px; } #rhythm label { gap: 7px; } #rhythm input { width: 62px; } #rhythm select { padding: 8px; } }
